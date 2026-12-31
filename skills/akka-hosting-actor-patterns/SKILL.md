@@ -141,7 +141,7 @@ public readonly record struct OrderId(Guid Value)
 }
 ```
 
-On C# 15+, declare `public closed record OrderCommand(OrderId OrderId);` and match `OrderCommand command => command.OrderId.Value.ToString()`. Every command then has an ID, and the entity actor can handle them in one compiler-checked switch. Keep the `_ => null` arm: the extractor's input is `object`. See [message protocol design](../akka-best-practices/message-protocol-design.md).
+On C# 15+, declare `public closed record OrderCommand(OrderId OrderId);` and match `OrderCommand command => command.OrderId.Value.ToString()`. Every command then has an ID, and the entity actor can handle them in one compiler-checked switch. Keep the `_ => null` arm: the extractor's input is `object`. See [message protocol design](../akka-net-best-practices/message-protocol-design.md).
 
 ## Akka.Hosting Extension Methods
 
@@ -508,7 +508,7 @@ public sealed class GoodActor : ReceiveActor
 }
 ```
 
-For more on DI lifetimes and scope management, see `microsoft-extensions/dependency-injection` skill.
+For more on DI lifetimes and scope management, see `dependency-injection-patterns` skill.
 
 ---
 

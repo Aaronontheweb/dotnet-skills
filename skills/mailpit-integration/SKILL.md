@@ -15,9 +15,9 @@ Use this skill when:
 - Debugging email rendering and headers
 
 **Related skills:**
-- `aspnetcore/mjml-email-templates` - MJML template authoring
-- `testing/verify-email-snapshots` - Snapshot test rendered HTML
-- `aspire/integration-testing` - General Aspire testing patterns
+- `mjml-email-templates` - MJML template authoring
+- `verify-email-snapshots` - Snapshot test rendered HTML
+- `aspire-integration-testing` - General Aspire testing patterns
 
 ---
 

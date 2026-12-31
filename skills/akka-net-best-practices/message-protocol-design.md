@@ -266,7 +266,7 @@ Never delete an event type that may be in a journal. Mark it `[Obsolete]` and ke
 
 Messages that cross nodes, persisted events, and snapshots all go through a serializer. Not every serializer supports unions or closed hierarchies, and a failure isn't always an exception.
 
-**Test that every message, event, and snapshot round-trips through your configured serializer.** Include types that have a union as a property, and check that the union's `Value` isn't null afterwards. See [Reuse Extension Methods](../akka-testing-patterns/examples.md#correct-pattern-reuse-extension-methods) for an example test.
+**Test that every message, event, and snapshot round-trips through your configured serializer.** Include types that have a union as a property, and check that the union's `Value` isn't null afterwards. See [Reuse Extension Methods](../akka-net-testing-patterns/examples.md#correct-pattern-reuse-extension-methods) for an example test.
 
 Tests that pass messages by reference don't show these problems. Turn message serialization on in tests:
 

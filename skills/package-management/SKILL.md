@@ -351,7 +351,7 @@ When you must override CPM for one project (rare):
 <PackageReference Include="Newtonsoft.Json" VersionOverride="12.0.3" />
 ```
 
-**Warning**: This is detected by Slopwatch (see `dotnet/slopwatch` skill) as potential slop.
+**Warning**: This is detected by Slopwatch (see `dotnet-slopwatch` skill) as potential slop.
 
 ---
 

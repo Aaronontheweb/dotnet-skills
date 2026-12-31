@@ -14,8 +14,8 @@ Use this skill when:
 - Setting up MJML template rendering in .NET
 
 **Related skills:**
-- `aspire/mailpit-integration` - Test emails locally with Mailpit
-- `testing/verify-email-snapshots` - Snapshot test rendered HTML
+- `mailpit-integration` - Test emails locally with Mailpit
+- `verify-email-snapshots` - Snapshot test rendered HTML
 
 ---
 

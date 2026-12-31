@@ -1,6 +1,6 @@
 # .NET Skills for Claude Code and Codex
 
-A comprehensive AI coding plugin with **30 skills** and **5 specialized agents** for professional .NET development. Battle-tested patterns from production systems covering C#, Akka.NET, Aspire, EF Core, testing, and performance optimization.
+A comprehensive AI coding plugin with **41 skills** and **6 specialized agents** for professional .NET development. Battle-tested patterns from production systems covering C#, Akka.NET, Aspire, EF Core, testing, and performance optimization.
 
 ## Installation
 
@@ -83,11 +83,7 @@ git clone https://github.com/Aaronontheweb/dotnet-skills.git /tmp/dotnet-skills
 
 # Global installation (directory names must match frontmatter 'name' field)
 mkdir -p ~/.config/opencode/skills ~/.config/opencode/agents
-for skill_file in /tmp/dotnet-skills/skills/*/SKILL.md; do
-  skill_name=$(grep -m1 "^name:" "$skill_file" | sed 's/name: *//')
-  mkdir -p ~/.config/opencode/skills/$skill_name
-  cp "$skill_file" ~/.config/opencode/skills/$skill_name/SKILL.md
-done
+cp -r /tmp/dotnet-skills/skills/* ~/.config/opencode/skills/
 cp /tmp/dotnet-skills/agents/*.md ~/.config/opencode/agents/
 ```
 
@@ -168,26 +164,26 @@ Agents are AI personas with deep domain expertise. They're invoked automatically
 
 Production patterns for building distributed systems with Akka.NET.
 
-| Skill                      | What You'll Learn                                                           |
-| -------------------------- | --------------------------------------------------------------------------- |
-| **best-practices**         | EventStream vs DistributedPubSub, supervision strategies, actor hierarchies |
-| **testing-patterns**       | Akka.Hosting.TestKit, async assertions, TestProbe patterns                  |
-| **hosting-actor-patterns** | Props factories, `IRequiredActor<T>`, DI scope management in actors         |
-| **aspire-configuration**   | Akka.NET + .NET Aspire integration, HOCON with IConfiguration               |
-| **management**             | Akka.Management, health checks, cluster bootstrap                           |
+| Skill                             | What You'll Learn                                                           |
+| --------------------------------- | --------------------------------------------------------------------------- |
+| **akka-net-best-practices**       | EventStream vs DistributedPubSub, supervision strategies, actor hierarchies |
+| **akka-net-testing-patterns**     | Akka.Hosting.TestKit, async assertions, TestProbe patterns                  |
+| **akka-hosting-actor-patterns**   | Props factories, `IRequiredActor<T>`, DI scope management in actors         |
+| **akka-net-aspire-configuration** | Akka.NET + .NET Aspire integration, HOCON with IConfiguration               |
+| **akka-net-management**           | Akka.Management, health checks, cluster bootstrap                           |
 
 ### C# Language
 
 Modern C# patterns for clean, performant code.
 
-| Skill                       | What You'll Learn                                                       |
-| --------------------------- | ----------------------------------------------------------------------- |
-| **coding-standards**        | Records, pattern matching, nullable types, value objects, no AutoMapper |
-| **concurrency-patterns**    | When to use Task vs Channel vs lock vs actors                           |
-| **api-design**              | Extend-only design, API/wire compatibility, versioning strategies       |
-| **type-design-performance** | Sealed classes, readonly structs, static pure functions, Span&lt;T&gt;  |
-| **unions-closed-hierarchies** | C# 15 unions vs closed hierarchies, compiler-checked switches, JSON and versioning |
-| **r3-reactive-extensions**  | R3 vs Rx.NET, OnErrorResume, AwaitOperation async dispatch, concurrency, TimeProvider/FrameProvider |
+| Skill                                | What You'll Learn                                                       |
+| ------------------------------------ | ----------------------------------------------------------------------- |
+| **modern-csharp-coding-standards**   | Records, pattern matching, nullable types, value objects, no AutoMapper |
+| **csharp-concurrency-patterns**      | When to use Task vs Channel vs lock vs actors                           |
+| **api-design**                       | Extend-only design, API/wire compatibility, versioning strategies       |
+| **type-design-performance**          | Sealed classes, readonly structs, static pure functions, Span&lt;T&gt;  |
+| **csharp-unions-closed-hierarchies** | C# 15 unions vs closed hierarchies, compiler-checked switches, JSON and versioning |
+| **r3-reactive-extensions**           | R3 vs Rx.NET, OnErrorResume, AwaitOperation async dispatch, concurrency, TimeProvider/FrameProvider |
 
 ### Data Access
 
@@ -202,11 +198,11 @@ Database patterns that scale.
 
 Cloud-native application orchestration.
 
-| Skill                   | What You'll Learn                                            |
-| ----------------------- | ------------------------------------------------------------ |
-| **integration-testing** | DistributedApplicationTestingBuilder, Aspire.Hosting.Testing |
-| **service-defaults**    | OpenTelemetry, health checks, resilience, service discovery  |
-| **mailpit-integration** | Email testing with Mailpit container, SMTP config, test assertions |
+| Skill                          | What You'll Learn                                            |
+| ------------------------------ | ------------------------------------------------------------ |
+| **aspire-integration-testing** | DistributedApplicationTestingBuilder, Aspire.Hosting.Testing |
+| **aspire-service-defaults**    | OpenTelemetry, health checks, resilience, service discovery  |
+| **mailpit-integration**        | Email testing with Mailpit container, SMTP config, test assertions |
 
 ### ASP.NET Core
 
@@ -220,35 +216,35 @@ Web application patterns.
 
 Core .NET development practices.
 
-| Skill                  | What You'll Learn                                                      |
-| ---------------------- | ---------------------------------------------------------------------- |
-| **project-structure**  | Solution layout, Directory.Build.props, layered architecture           |
-| **package-management** | Central Package Management (CPM), shared version variables, dotnet CLI |
-| **serialization**      | Protobuf, MessagePack, System.Text.Json source generators, AOT         |
-| **local-tools**        | dotnet tool manifests, team-shared tooling                             |
-| **slopwatch**          | Detect LLM-generated anti-patterns in your codebase                    |
+| Skill                        | What You'll Learn                                                      |
+| ---------------------------- | ---------------------------------------------------------------------- |
+| **dotnet-project-structure** | Solution layout, Directory.Build.props, layered architecture           |
+| **package-management**       | Central Package Management (CPM), shared version variables, dotnet CLI |
+| **serialization**            | Protobuf, MessagePack, System.Text.Json source generators, AOT         |
+| **dotnet-local-tools**       | dotnet tool manifests, team-shared tooling                             |
+| **dotnet-slopwatch**         | Detect LLM-generated anti-patterns in your codebase                    |
 
 ### Microsoft.Extensions
 
 Dependency injection and configuration patterns.
 
-| Skill                    | What You'll Learn                                                 |
-| ------------------------ | ----------------------------------------------------------------- |
-| **configuration**        | IOptions pattern, environment-specific config, secrets management |
-| **dependency-injection** | IServiceCollection extensions, scope management, keyed services   |
+| Skill                                  | What You'll Learn                                                 |
+| -------------------------------------- | ----------------------------------------------------------------- |
+| **microsoft-extensions-configuration** | IOptions pattern, environment-specific config, secrets management |
+| **dependency-injection-patterns**      | IServiceCollection extensions, scope management, keyed services   |
 
 ### Testing
 
 Comprehensive testing strategies.
 
-| Skill                      | What You'll Learn                                             |
-| -------------------------- | ------------------------------------------------------------- |
-| **cscheck**                | Property generators, model-based tests, native Spec, shrinking and replay |
-| **testcontainers**         | Docker-based integration tests, PostgreSQL, Redis, RabbitMQ   |
-| **playwright-blazor**      | E2E testing for Blazor apps, page objects, async assertions   |
-| **crap-analysis**          | CRAP scores, coverage thresholds, ReportGenerator integration |
-| **snapshot-testing**       | Verify library, approval testing, API response validation     |
-| **verify-email-snapshots** | Snapshot test email templates, catch rendering regressions    |
+| Skill                                | What You'll Learn                                             |
+| ------------------------------------ | ------------------------------------------------------------- |
+| **cscheck**                          | Property generators, model-based tests, native Spec, shrinking and replay |
+| **testcontainers-integration-tests** | Docker-based integration tests, PostgreSQL, Redis, RabbitMQ   |
+| **playwright-blazor-testing**        | E2E testing for Blazor apps, page objects, async assertions   |
+| **crap-analysis**                    | CRAP scores, coverage thresholds, ReportGenerator integration |
+| **snapshot-testing**                 | Verify library, approval testing, API response validation     |
+| **verify-email-snapshots**           | Snapshot test email templates, catch rendering regressions    |
 
 ---
 
@@ -277,21 +273,22 @@ dotnet-skills/
 ├── .agents/
 │   └── plugins/
 │       └── marketplace.json  # Codex marketplace
-├── agents/                 # 5 specialized agents (Claude Code)
+├── agents/                 # 6 specialized agents (Claude Code)
 │   ├── akka-net-specialist.md
 │   ├── docfx-specialist.md
 │   ├── dotnet-benchmark-designer.md
 │   ├── dotnet-concurrency-specialist.md
-│   └── dotnet-performance-analyst.md
-└── skills/                 # Flat structure (30 skills)
-    ├── akka-best-practices/SKILL.md
+│   ├── dotnet-performance-analyst.md
+│   └── roslyn-incremental-generator-specialist.md
+└── skills/                 # Flat structure (41 skills)
+    ├── akka-net-best-practices/SKILL.md
     ├── akka-hosting-actor-patterns/SKILL.md
     ├── akka-net-aspire-configuration/SKILL.md
     ├── aspire-configuration/SKILL.md
     ├── aspire-integration-testing/SKILL.md
     ├── csharp-concurrency-patterns/SKILL.md
     ├── testcontainers-integration-tests/SKILL.md
-    └── ...                 # (prefixed by category)
+    └── ...
 ```
 
 ---
@@ -300,7 +297,7 @@ dotnet-skills/
 
 Want to add a skill or agent? PRs welcome!
 
-1. Create `skills/<skill-name>/SKILL.md` (use prefixes like `akka-`, `aspire-`, `csharp-` for category)
+1. Create `skills/<skill-name>/SKILL.md` using the exact frontmatter `name` as the directory name
 2. Add the path to `.claude-plugin/plugin.json` (the Codex plugin auto-discovers the whole `skills/` dir)
 3. Run `./scripts/validate-marketplace.sh` and `./scripts/validate-codex-plugin.sh`
 4. Submit a PR

@@ -15,9 +15,9 @@ Use this skill when:
 - Ensuring variable substitution works correctly
 
 **Related skills:**
-- `aspnetcore/mjml-email-templates` - MJML template authoring
-- `aspire/mailpit-integration` - Test email delivery locally
-- `testing/snapshot-testing` - General Verify patterns
+- `mjml-email-templates` - MJML template authoring
+- `mailpit-integration` - Test email delivery locally
+- `snapshot-testing` - General Verify patterns
 
 ---
 

@@ -30,10 +30,10 @@ public sealed record Cash : PaymentMethod;
 **Reference file:** [serialization-and-evolution.md](serialization-and-evolution.md) covers System.Text.Json, persisted data, adding cases to a published API, and targeting frameworks older than .NET 11.
 
 **Related skills:**
-- [modern-csharp-coding-standards](../csharp-coding-standards/SKILL.md): records, value objects, and general pattern matching. Its [result type guidance](../csharp-coding-standards/composition-and-error-handling.md#result-type-pattern) covers result versus exception, and the record form to use before C# 15
-- [api-design](../csharp-api-design/SKILL.md): compatibility rules for published types
+- [modern-csharp-coding-standards](../modern-csharp-coding-standards/SKILL.md): records, value objects, and general pattern matching. Its [result type guidance](../modern-csharp-coding-standards/composition-and-error-handling.md#result-type-pattern) covers result versus exception, and the record form to use before C# 15
+- [api-design](../api-design/SKILL.md): compatibility rules for published types
 - [serialization](../serialization/SKILL.md): choosing a wire format
-- [akka-net-best-practices](../akka-best-practices/message-protocol-design.md): actor commands, replies, events, and state
+- [akka-net-best-practices](../akka-net-best-practices/message-protocol-design.md): actor commands, replies, events, and state
 
 ## Requirements
 

@@ -23,10 +23,10 @@ dotnet-skills/
 │   └── plugins/
 │       └── marketplace.json  # Codex marketplace
 ├── skills/                 # Flat structure for Copilot compatibility
-│   ├── akka-best-practices/SKILL.md
+│   ├── akka-net-best-practices/SKILL.md
 │   ├── aspire-integration-testing/SKILL.md
-│   ├── csharp-coding-standards/SKILL.md
-│   ├── testcontainers/SKILL.md
+│   ├── modern-csharp-coding-standards/SKILL.md
+│   ├── testcontainers-integration-tests/SKILL.md
 │   └── ...
 ├── agents/                 # Agent definitions (flat .md files, Claude Code only)
 └── scripts/                # Validation and sync scripts
@@ -34,13 +34,16 @@ dotnet-skills/
 
 ### Skill Naming Convention
 
-Skills use a flat directory structure with prefixes for framework-specific skills:
+Each skill lives in `skills/<name>/SKILL.md`. The directory name must exactly match the `name` in the YAML frontmatter.
+
+#### Common prefixes
+
 - `akka-*` - Akka.NET skills
 - `aspire-*` - .NET Aspire skills
 - `csharp-*` - C# language skills
 - `microsoft-extensions-*` - Microsoft.Extensions.* packages
 - `playwright-*` - Playwright-specific skills
-- No prefix for general .NET skills (e.g., `testcontainers`, `efcore-patterns`)
+- `dotnet-*` - .NET tools and project structure
 
 ## File Formats
 
@@ -66,7 +69,6 @@ color: purple  # optional
 
 1. Create a folder: `skills/<skill-name>/SKILL.md`
    - Use appropriate prefix for framework-specific skills (see naming convention above)
-   - No prefix for general .NET skills
 2. Add the skill path to `.claude-plugin/plugin.json` in the `skills` array
    - The Codex plugin (`.codex-plugin/plugin.json`) auto-discovers the whole `skills/` dir — no manifest change needed there
 3. Run `./scripts/validate-marketplace.sh` to verify
@@ -76,7 +78,7 @@ color: purple  # optional
 
 ### Adding Skills to Index Categories
 
-When adding a skill with a **new prefix pattern**, update `scripts/generate-skill-index-snippets.sh` to handle the new pattern in its `case` statement. Otherwise the skill will be silently ignored when generating the index.
+The `case` statement in `scripts/generate-skill-index-snippets.sh` groups skills by their declared names. If no pattern matches a new skill, add it to the appropriate category so it appears in the index.
 
 ## Adding New Agents
 
