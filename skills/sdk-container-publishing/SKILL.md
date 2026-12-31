@@ -1,7 +1,7 @@
 ---
 name: sdk-container-publishing
 description: Publish .NET services as container images with the built-in SDK tooling (dotnet publish /t:PublishContainer, Microsoft.NET.Build.Containers) - no Dockerfile required. Covers the MSBuild property surface, base-image inference, self-contained and AOT implications, and CI/CD publishing.
-invocable: false
+user-invocable: false
 ---
 
 # .NET SDK Container Publishing
@@ -151,5 +151,5 @@ docker pull <ContainerRegistry>/<ContainerRepository>:<tag>
 
 ## Related Skills
 
-- `dotnet-skills:testcontainers` - running containers in tests
+- `dotnet-skills:testcontainers-integration-tests` - running containers in tests
 - `dotnet-skills:aot-trimming` - AOT and trimming, relevant to base-image selection

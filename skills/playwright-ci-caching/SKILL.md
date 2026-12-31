@@ -219,5 +219,5 @@ This pattern is battle-tested in production projects:
 
 ## Related Skills
 
-- `dotnet-skills:playwright-blazor` - Writing Playwright tests for Blazor applications
-- `dotnet-skills:project-structure` - Central Package Management setup
+- `dotnet-skills:playwright-blazor-testing` - Writing Playwright tests for Blazor applications
+- `dotnet-skills:dotnet-project-structure` - Central Package Management setup

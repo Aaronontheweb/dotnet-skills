@@ -41,16 +41,16 @@ declare -a meta=()
 
 while IFS= read -r skill_dir; do
   name="$(skill_name_from_dir "$skill_dir")"
-  case "$skill_dir" in
-    ./skills/akka-*) akka+=("$name") ;;
-    ./skills/csharp-*|./skills/r3-*) csharp+=("$name") ;;
-    ./skills/aspire-*|./skills/mjml-*) aspnetcore_web+=("$name") ;;
-    ./skills/efcore-*|./skills/database-*) data+=("$name") ;;
-    ./skills/microsoft-extensions-*) di_config+=("$name") ;;
-    ./skills/slopwatch|./skills/crap-analysis) quality_gates+=("$name") ;;
-    ./skills/cscheck|./skills/testcontainers|./skills/playwright-*|./skills/snapshot-*|./skills/verify-*) testing+=("$name") ;;
-    ./skills/project-structure|./skills/local-tools|./skills/package-management|./skills/serialization|./skills/dotnet-devcert-*|./skills/opentelementry-*|./skills/ilspy-*|./skills/sdk-container-*|./skills/aot-trimming) dotnet+=("$name") ;;
-    ./skills/marketplace-*|./skills/skills-index-*) meta+=("$name") ;;
+  case "$name" in
+    akka-*) akka+=("$name") ;;
+    csharp-*|modern-csharp-*|api-design|type-design-performance|r3-*) csharp+=("$name") ;;
+    aspire-*|mailpit-integration|mjml-*) aspnetcore_web+=("$name") ;;
+    efcore-*|database-*) data+=("$name") ;;
+    microsoft-extensions-*|dependency-injection-patterns) di_config+=("$name") ;;
+    dotnet-slopwatch|crap-analysis) quality_gates+=("$name") ;;
+    cscheck|testcontainers-integration-tests|playwright-*|snapshot-*|verify-*) testing+=("$name") ;;
+    dotnet-*|package-management|serialization|opentelemetry-*|ilspy-*|sdk-container-*|aot-trimming) dotnet+=("$name") ;;
+    marketplace-*|skills-index-*) meta+=("$name") ;;
     *) ;; # ignore
   esac
 done < <(jq -r '.skills[]' "$PLUGIN_JSON")

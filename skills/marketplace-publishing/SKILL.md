@@ -17,14 +17,11 @@ dotnet-skills/
 ├── .github/workflows/
 │   └── release.yml           # Release automation
 ├── skills/
-│   ├── akka/                 # Akka.NET skills
-│   │   ├── best-practices/SKILL.md
-│   │   ├── testing-patterns/SKILL.md
-│   │   └── ...
-│   ├── aspire/               # .NET Aspire skills
-│   ├── csharp/               # C# language skills
-│   ├── testing/              # Testing framework skills
-│   └── meta/                 # Meta skills
+│   ├── akka-net-best-practices/SKILL.md
+│   ├── akka-net-testing-patterns/SKILL.md
+│   ├── aspire-configuration/SKILL.md
+│   ├── modern-csharp-coding-standards/SKILL.md
+│   └── ...
 ├── agents/
 │   └── *.md                  # Agent definitions
 └── scripts/
@@ -33,39 +30,29 @@ dotnet-skills/
 
 ## Adding a New Skill
 
-### Step 1: Choose a Category
+### Step 1: Choose a Skill Name
 
-Skills are organized by domain:
-
-| Category | Purpose |
-|----------|---------|
-| `akka/` | Akka.NET actor patterns, testing, clustering |
-| `aspire/` | .NET Aspire orchestration, testing, configuration |
-| `csharp/` | C# language features, coding standards |
-| `testing/` | Testing frameworks (xUnit, Playwright, Testcontainers) |
-| `meta/` | Meta skills about this marketplace |
-
-Create a new category folder if none fits.
+Choose a unique name for the directory and the `name` field in `SKILL.md`. The examples below use the existing `akka-net-testing-patterns` skill.
 
 ### Step 2: Create the Skill Folder
 
 Create a folder with `SKILL.md` inside:
 
 ```
-skills/<category>/<skill-name>/SKILL.md
+skills/<skill-name>/SKILL.md
 ```
 
-Example: `skills/akka/cluster-sharding/SKILL.md`
+Example: `skills/akka-net-testing-patterns/SKILL.md`
 
 ### Step 3: Write the SKILL.md
 
 ```markdown
 ---
-name: my-new-skill
+name: akka-net-testing-patterns
 description: Brief description of what this skill does and when to use it.
 ---
 
-# My New Skill
+# Akka.NET Testing Patterns
 
 ## When to Use This Skill
 
@@ -80,7 +67,7 @@ Use this skill when:
 ```
 
 **Requirements:**
-- `name` must be lowercase with hyphens (e.g., `cluster-sharding`)
+- `name` must be lowercase with hyphens (e.g., `akka-net-testing-patterns`)
 - `description` should be 1-2 sentences explaining when Claude should use this skill
 - Content should be 10-40KB covering the topic comprehensively
 - Include concrete code examples with modern C# patterns
@@ -92,8 +79,8 @@ Add the skill path to `.claude-plugin/plugin.json` in the `skills` array:
 ```json
 {
   "skills": [
-    "./skills/akka/best-practices",
-    "./skills/akka/cluster-sharding"  // Add new skill here
+    "./skills/akka-net-best-practices",
+    "./skills/akka-net-testing-patterns"
   ]
 }
 ```
@@ -109,8 +96,8 @@ Run the validation script:
 ### Step 6: Commit Together
 
 ```bash
-git add skills/akka/cluster-sharding/ .claude-plugin/plugin.json
-git commit -m "Add cluster-sharding skill for Akka.NET Cluster Sharding patterns"
+git add skills/akka-net-testing-patterns/ .claude-plugin/plugin.json
+git commit -m "Add akka-net-testing-patterns skill"
 ```
 
 ---
@@ -234,7 +221,7 @@ Users install the complete plugin (all skills and agents):
 Before committing:
 
 - [ ] SKILL.md has valid YAML frontmatter with `name` and `description`
-- [ ] Skill folder is under appropriate category
+- [ ] Skill folder is directly under `skills/` and matches the frontmatter `name`
 - [ ] Path added to `plugin.json` skills array
 - [ ] For agents: `model` is specified (haiku/sonnet/opus)
 - [ ] `./scripts/validate-marketplace.sh` passes
